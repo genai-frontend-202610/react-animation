@@ -1,0 +1,51 @@
+/* src/components/StarSky.css */
+.sky {
+  position: relative; /* 글자의 기준 */
+  height: 100vh;
+  background: radial-gradient(circle at 50% 55%, #1b1f4b, #05060f 65%);
+}
+
+/* 글자를 Canvas 위에 겹치기 */
+.sky h2 {
+  position: absolute;
+  bottom: 10vh;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #fff;
+  font-size: clamp(28px, 4vw, 56px);
+  pointer-events: none; /* 마우스가 글자를 지나 Canvas에 닿게 */
+}
+
+/* StarSky.css 맨 아래에 추가 */
+/* 확대·축소 버튼: 오른쪽 가운데에 세로로 */
+.zoom {
+  position: absolute;
+  top: 50%;
+  right: 24px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zoom button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  background: #05060f99;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.zoom button:hover:enabled {
+  background: #3d5afe;
+}
+
+/* 더 이상 확대·축소할 수 없을 때 */
+.zoom button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
